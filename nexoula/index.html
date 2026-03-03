@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexión FACES ULA - Movimiento 13</title>
+    <meta name="description" content="Centro de Gestión Estudiantil de FACES ULA. Accede a sistemas, trámites, descargas y comunidad estudiantil en un solo lugar.">
+    
+    <!-- Librerías Externas -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;       
+            --card-dark: #1e293b;     
+            --accent-gold: #f59e0b;   
+            --accent-hover: #d97706;  
+            --text-white: #f8fafc;
+            --text-light: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            z-index: 0;
+        }
+
+        /* Marca de Agua de Fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw; 
+            height: 80vh;
+            background-image: url("static/image_0.png.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.04;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .navbar-custom {
+            background-color: rgba(15, 23, 42, 0.98);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+        .navbar-brand { font-weight: 700; color: white !important; display: flex; align-items: center; font-size: 1.2rem; }
+        .navbar-brand img { height: 55px; margin-right: 15px; border-radius: 4px; }
+        .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 500; transition: 0.3s; padding: 10px 15px; }
+        .nav-link:hover { color: var(--accent-gold) !important; }
+
+        .hero-section {
+            position: relative;
+            background-color: var(--card-dark);
+            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.95)), url("static/banner_faces.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            border-bottom: 3px solid var(--accent-gold);
+            margin-bottom: 40px;
+        }
+        .hero-box { background: rgba(245, 158, 11, 0.95); color: #0f172a; padding: 25px; border-radius: 8px; }
+        .hero-title { font-weight: 800; font-size: 1.9rem; }
+
+        .card-main {
+            background-color: var(--card-dark);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .card-main:hover { transform: translateY(-4px); border-bottom: 3px solid var(--accent-gold); }
+        .text-card-desc { color: var(--text-light) !important; font-size: 0.9rem; }
+
+        .btn-gold { background-color: var(--accent-gold); color: #0f172a; font-weight: 700; border-radius: 8px; width: 100%; }
+        .btn-gold:hover { background-color: var(--accent-hover); color: #0f172a; }
+        .btn-outline-gold { border: 2px solid var(--accent-gold); color: var(--accent-gold); border-radius: 8px; width: 100%; }
+        .btn-outline-gold:hover { background-color: var(--accent-gold); color: #0f172a; }
+        .btn-social { display: flex; align-items: center; justify-content: center; font-weight: 600; border-radius: 8px; width: 100%; }
+
+        .section-header { background-color: rgba(0,0,0,0.25); padding: 15px 20px; border-radius: 12px 12px 0 0;}
+        .list-group-item { background: transparent; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 15px 20px; }
+        .list-link { text-decoration: none; color: var(--text-light); transition: 0.2s; display: block; }
+        .list-link:hover { color: var(--accent-gold); padding-left: 8px; }
+        .doc-icon { color: var(--accent-gold); margin-right: 10px; vertical-align: middle; }
+
+        .bg-whatsapp { background-color: #25D366; }
+        .bg-telegram { background-color: #0088cc; }
+        .social-icon-circle { 
+            width: 45px; height: 45px; border-radius: 50%; 
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); 
+            display: flex; align-items: center; justify-content: center; 
+            color: white; transition: 0.3s; text-decoration: none;
+        }
+        .social-icon-circle:hover { transform: scale(1.1); color: white; }
+        .footer-custom { background-color: #020617; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="static/image_0.png.jpg" alt="Logo Movimiento 13">
+                CONEXIÓN FACES
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="material-icons text-white">menu</span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="#sistemas">Sistemas ORE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tramites">Trámites y Descargas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comunidad">Comunidad</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="hero-box">
+                <h1 class="hero-title">Centro de Gestión Estudiantil</h1>
+                <p class="hero-subtitle mb-0">Todo lo que necesitas en un solo lugar.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container pb-5">
+        <!-- Sección de Sistemas -->
+        <section id="sistemas" class="row g-4 mb-5">
+            <div class="col-12 col-md-4">
+                <div class="card card-main p-4 text-center">
+                    <span class="material-icons mb-3" style="font-size: 45px; color: var(--accent-gold);">assignment_ind</span>
+                    <h4 class="fw-bold">SIRE / ORE</h4>
+                    <p class="text-card-desc">Inscripciones y consulta de notas.</p>
+                    <a href="http://intranetx.adm.ula.ve/orefaces/" target="_blank" class="btn btn-gold">Entrar</a>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card card-main p-4 text-center">
+                    <span class="material-icons mb-3" style="font-size: 45px; color: var(--accent-gold);">campaign</span>
+                    <h4 class="fw-bold">Cartelera ORE</h4>
+                    <p class="text-card-desc">Noticias oficiales y cronogramas.</p>
+                    <a href="http://bolivar.faces.ula.ve/" target="_blank" class="btn btn-outline-gold">Ver Web</a>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card card-main p-4 text-center">
+                    <span class="material-icons mb-3" style="font-size: 45px; color: var(--accent-gold);">history_edu</span>
+                    <h4 class="fw-bold">DIGAIPE</h4>
+                    <p class="text-card-desc">Grados y constancias.</p>
+                    <a href="http://web.ula.ve/digaipe/" target="_blank" class="btn btn-outline-gold">Trámites</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trámites y Descargas + Comunidad -->
+        <section id="tramites" class="row g-4 mb-5">
+            <div class="col-12 col-md-8">
+                <div class="card card-main overflow-hidden">
+                    <div class="section-header">
+                        <h5 class="m-0 fw-bold"><span class="material-icons doc-icon">gavel</span> Trámites y Cartas</h5>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbVFdcVV7wvs41t64XvtC8Ln5UBkV_q3qzQS2sxGQH4kFmww/viewform" target="_blank" class="list-link fw-bold" style="color: var(--accent-gold);">
+                                <span class="material-icons doc-icon">edit_document</span> Formulario Reincorporaciones Ordinarias
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="https://docs.google.com/document/d/1anlLsL2aUh0NZ0jQYMLDBsNgfFOEkZ9Yoakyy2XZalU/edit?usp=sharing" target="_blank" class="list-link">
+                                <span class="material-icons doc-icon">rule</span> Normativa de Reincorporación y Cupo
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="https://docs.google.com/document/d/1-FQCP0e6T0UB18UJB4Be-L12Z2fwxxq9jVV08ultv8g/edit?usp=sharing" target="_blank" class="list-link">
+                                <span class="material-icons doc-icon">file_copy</span> Descargar Modelos de Cartas
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card card-main mt-4 overflow-hidden">
+                    <div class="section-header">
+                        <h5 class="m-0 fw-bold"><span class="material-icons doc-icon">description</span> Hojas de Avance</h5>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="http://bolivar.faces.ula.ve/pensum_nuevo_admon/hoja%20de%20avance%20EA_A2016%2023052016.pdf" target="_blank" class="list-link"><span class="material-icons doc-icon">picture_as_pdf</span> Administración</a></li>
+                        <li class="list-group-item"><a href="http://bolivar.faces.ula.ve/instructivos/HOJA%20DE%20AVANCE%20EC_U2013.pdf" target="_blank" class="list-link"><span class="material-icons doc-icon">picture_as_pdf</span> Contaduría Pública</a></li>
+                        <li class="list-group-item"><a href="http://bolivar.faces.ula.ve/instructivos/HOJA%20DE%20AVANCE%20EE_U2013.pdf" target="_blank" class="list-link"><span class="material-icons doc-icon">picture_as_pdf</span> Economía</a></li>
+                        <li class="list-group-item"><a href="http://bolivar.faces.ula.ve/instructivos/HOJA%20DE%20AVANCE%20ES_U2013.pdf" target="_blank" class="list-link"><span class="material-icons doc-icon">picture_as_pdf</span> Estadística</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Comunidad -->
+            <div id="comunidad" class="col-12 col-md-4">
+                <div class="card card-main p-4">
+                    <h5 class="fw-bold mb-3">Comunidad Activa</h5>
+                    <a href="https://chat.whatsapp.com/CPq8pr2scwH3AxMHUpf0E9" target="_blank" class="btn btn-social bg-whatsapp text-white mb-2 py-3">
+                        <span class="material-icons me-2">chat</span> Grupo WhatsApp
+                    </a>
+                    <a href="https://t.me/DIGAIPE_ULA" target="_blank" class="btn btn-social bg-telegram text-white mb-4 py-3">
+                        <span class="material-icons me-2">send</span> Telegram DIGAIPE
+                    </a>
+                    
+                    <p class="text-center text-muted small text-uppercase mb-3">Síguenos en Instagram</p>
+                    <div class="d-flex justify-content-center gap-3 mb-4">
+                        <a href="https://www.instagram.com/movim13nto/" target="_blank" class="social-icon-circle">
+                            <span class="material-icons">photo_camera</span>
+                        </a>
+                        <a href="https://www.instagram.com/orefacesulamerida/" target="_blank" class="social-icon-circle">
+                            <span class="material-icons">account_balance</span>
+                        </a>
+                        <a href="https://www.instagram.com/decafacesula/" target="_blank" class="social-icon-circle">
+                            <span class="material-icons">school</span>
+                        </a>
+                    </div>
+                    <a href="https://www.instagram.com/p/DTtCLcdkWyz/" target="_blank" class="btn btn-outline-gold btn-sm py-2">
+                        <span class="material-icons fs-6 me-1">priority_high</span> Info Importante
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-custom text-center mt-auto">
+        <div class="container px-3">
+            <p class="mb-1 fw-bold text-white small">Desarrollado para FACES ULA por Lcdo. Eloy Hernández</p>
+            <small class="text-muted opacity-75">• 2026 • Movimiento 13 • Estudiar, Luchar y Amar •</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cierre automático del menú móvil al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.getElementById('menuPrincipal');
+                if (navbarCollapse.classList.contains('show')) {
+                    new bootstrap.Collapse(navbarCollapse).toggle();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
